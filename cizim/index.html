@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- © 2026 Fatih Eren Çetin. Tüm hakları saklıdır. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120d2e">
+<meta name="description" content="Küçük bir kutlama.">
+<meta property="og:title" content="Sana">
+<meta property="og:description" content="Küçük bir kutlama.">
+<title>Sana</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23130c33'/%3E%3Cg fill='%23d94aa6'%3E%3Cellipse cx='16' cy='9' rx='3.2' ry='6'/%3E%3Cellipse cx='9' cy='15' rx='6.4' ry='5'/%3E%3Cellipse cx='23' cy='15' rx='6.4' ry='5'/%3E%3Cellipse cx='11.5' cy='22.5' rx='3' ry='5.4' transform='rotate(35 11.5 22.5)'/%3E%3Cellipse cx='20.5' cy='22.5' rx='3' ry='5.4' transform='rotate(-35 20.5 22.5)'/%3E%3C/g%3E%3Ccircle cx='16' cy='17' r='2.6' fill='%23e6c98a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/bodoni-moda-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bodoni-moda-italic-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="giris.css">
+<script>
+  (function () {
+    var kok = document.documentElement;
+    kok.classList.add('js');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) kok.classList.add('sakin');
+    // Giriş kapısı: bu sekmede daha önce açılmadıysa sayfa kilitli başlar (giris.js açar)
+    var acik = false;
+    try { acik = sessionStorage.getItem('sana-acik') === '1'; } catch (e) { /* saklama kapalıysa her seferinde sorulur */ }
+    if (!acik) kok.classList.add('kilitli');
+  })();
+</script>
+</head>
+<body>
+
+<!-- Giriş kapısı: yalnızca JS varken görünür. Tuş takımından tarih yazılınca kendiliğinden açılır. -->
+<div class="kapi" id="kapi" role="dialog" aria-modal="true" aria-labelledby="kapi-baslik" aria-describedby="kapi-ipucu" tabindex="-1">
+  <div class="kapi-ortu" aria-hidden="true"></div>
+  <div class="kapi-ic">
+    <div class="kapi-yazi">
+      <p class="kapi-baslik" id="kapi-baslik">Bu sayfa yalnızca senin için.</p>
+      <p class="kapi-ipucu" id="kapi-ipucu">Açmak için şifreyi yaz</p>
+      <div class="haneler" role="img" aria-label="Şifre: 0 / 8 hane">
+        <span class="grup"><span class="hane"></span><span class="hane"></span><span class="ad" aria-hidden="true">GG</span></span>
+        <span class="ayrac" aria-hidden="true">.</span>
+        <span class="grup"><span class="hane"></span><span class="hane"></span><span class="ad" aria-hidden="true">AA</span></span>
+        <span class="ayrac" aria-hidden="true">.</span>
+        <span class="grup"><span class="hane"></span><span class="hane"></span><span class="hane"></span><span class="hane"></span><span class="ad" aria-hidden="true">YYYY</span></span>
+      </div>
+      <p class="kapi-durum" aria-live="polite"></p>
+    </div>
+    <div class="tuslar">
+      <button class="tus" type="button" data-r="1">1</button>
+      <button class="tus" type="button" data-r="2">2</button>
+      <button class="tus" type="button" data-r="3">3</button>
+      <button class="tus" type="button" data-r="4">4</button>
+      <button class="tus" type="button" data-r="5">5</button>
+      <button class="tus" type="button" data-r="6">6</button>
+      <button class="tus" type="button" data-r="7">7</button>
+      <button class="tus" type="button" data-r="8">8</button>
+      <button class="tus" type="button" data-r="9">9</button>
+      <span aria-hidden="true"></span>
+      <button class="tus" type="button" data-r="0">0</button>
+      <button class="tus sil" type="button" aria-label="Sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9L3 12z"/><path d="M12.2 9.6l4.8 4.8M17 9.6l-4.8 4.8"/></svg></button>
+    </div>
+  </div>
+  <span class="kapi-isik" aria-hidden="true"></span>
+</div>
+
+<!-- Sabit sahne: gök, su, fişekler. Yalnızca görsel. -->
+<div class="sahne" aria-hidden="true">
+  <div class="gok gok-aksam"></div>
+  <div class="gok gok-gece"></div>
+  <div class="gok gok-safak"></div>
+  <div class="kum"></div>
+  <canvas class="yildizlar"></canvas>
+  <div class="ay"></div>
+  <div class="gunes"></div>
+  <div class="bulutlar"><div class="bulut koyu"></div><div class="bulut isikli"></div></div>
+  <!-- karşı kıyı: uzakta puslu dağlar, önde evleriyle alçak bir sırt (çizgileri sahne.js üretir) -->
+  <svg class="karsi-kiyi" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path class="dag uzak" d="M0,60 V30 C120,10 260,34 420,22 C560,12 700,30 860,16 C1000,6 1100,24 1200,18 V60Z"/>
+    <path class="dag yakin" d="M0,60 V40 C80,36 130,30 210,32 C290,34 330,42 420,40 C520,38 560,30 660,32 C740,34 790,40 880,38 C980,36 1040,32 1120,34 C1160,35 1180,37 1200,38 V60Z"/>
+  </svg>
+  <canvas class="isiklar"></canvas>
+  <div class="sis"></div>
+  <svg class="kayik k1" viewBox="0 0 40 30"><path class="tekne" d="M4,14 H36 L31,20 H9Z M19.2,14 V4 h1.6 V14Z M21,5 L30,13 H21Z"/><circle class="fener" cx="12" cy="11" r="2.1"/><rect class="fener iz" x="11" y="21" width="2" height="8" rx="1"/></svg>
+  <svg class="kayik k2" viewBox="0 0 40 30"><path class="tekne" d="M4,14 H36 L31,20 H9Z M19.2,14 V4 h1.6 V14Z M21,5 L30,13 H21Z"/><circle class="fener" cx="12" cy="11" r="2.1"/><rect class="fener iz" x="11" y="21" width="2" height="8" rx="1"/></svg>
+  <canvas class="yansima"></canvas>
+  <canvas class="ates"></canvas>
+</div>
+
+<!-- Kıyıdaki orkide: altın vazo, nazar boncuğu; her tomurcuk bir fişek, şafakta çiçeğe açar -->
+<div class="dal">
+  <svg class="dal-cizim" viewBox="0 0 400 190" aria-hidden="true">
+    <defs>
+      <radialGradient id="tac" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="30">
+        <stop offset="0" style="stop-color:var(--tac-ic)"/><stop offset=".4" style="stop-color:var(--tac-orta)"/><stop offset="1" style="stop-color:var(--tac-dis)"/>
+      </radialGradient>
+      <radialGradient id="canak" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="27">
+        <stop offset="0" style="stop-color:var(--tac-ic)"/><stop offset=".45" style="stop-color:var(--canak-orta)"/><stop offset="1" style="stop-color:var(--canak-dis)"/>
+      </radialGradient>
+      <linearGradient id="altin" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#b8924a"/><stop offset=".3" stop-color="#dcc083"/><stop offset=".42" stop-color="#ecd9a8"/><stop offset=".62" stop-color="#d4b06a"/><stop offset="1" stop-color="#a9843f"/>
+      </linearGradient>
+      <!-- Çiçeğin parçaları ortadan dışa doğru açar: önce çanak yapraklar, sonra taç yapraklar, en son dudak -->
+      <g id="orkide">
+        <g transform="rotate(-90)"><path class="p-canak" d="M0,0 C3.3,-8.8 26.6,-8.6 27,0 C26.6,8.6 3.3,8.8 0,0Z" fill="url(#canak)"/></g>
+        <g transform="rotate(128)"><path class="p-canak" d="M0,0 C3.1,-8.4 25.5,-8.2 26,0 C25.5,8.2 3.1,8.4 0,0Z" fill="url(#canak)"/></g>
+        <g transform="rotate(52)"><path class="p-canak" d="M0,0 C3.1,-8.4 25.5,-8.2 26,0 C25.5,8.2 3.1,8.4 0,0Z" fill="url(#canak)"/></g>
+        <g transform="rotate(197)"><g class="p-tac"><path d="M0,0 C3.6,-18.8 28.8,-18.4 29.5,0 C28.8,18.4 3.6,18.8 0,0Z" fill="url(#tac)"/><path class="damar" d="M2,0 Q15,-10 25,-6 M2,0 Q15,-4.5 26,-2.4 M2,0 Q15,0 27,0 M2,0 Q15,4.5 26,2.4 M2,0 Q15,10 25,6"/></g></g>
+        <g transform="rotate(-17)"><g class="p-tac"><path d="M0,0 C3.6,-18.8 28.8,-18.4 29.5,0 C28.8,18.4 3.6,18.8 0,0Z" fill="url(#tac)"/><path class="damar" d="M2,0 Q15,-10 25,-6 M2,0 Q15,-4.5 26,-2.4 M2,0 Q15,0 27,0 M2,0 Q15,4.5 26,2.4 M2,0 Q15,10 25,6"/></g></g>
+        <g class="p-dudak">
+          <path class="dudak" d="M0,2 C-5,-1 -9.5,1.5 -8,6 C-6,5 -3,5 0,6.5 C3,5 6,5 8,6 C9.5,1.5 5,-1 0,2Z"/>
+          <path class="dudak" d="M0,3.4 C7.4,4.6 6.8,12.4 0,15 C-6.8,12.4 -7.4,4.6 0,3.4Z"/>
+          <path class="biyik" d="M0,15 q3,3 5.8,.6 M0,15 q-3,3 -5.8,.6"/>
+          <ellipse class="kallus" cx="0" cy="7" rx="2.5" ry="2.8"/>
+          <ellipse class="sutun" cx="0" cy="1" rx="2.1" ry="2.7"/>
+        </g>
+      </g>
+    </defs>
+    <!-- vazodan çıkan yapraklar -->
+    <g class="yapraklar">
+      <path class="yaprak" d="M30,153 C10,146 -3,130 -5,111 C13,118 27,134 34,153Z"/>
+      <path class="yaprak y2" d="M39,153 C57,145 76,144 93,150 C77,160 57,161 39,155Z"/>
+      <path class="yaprak y3" d="M34,153 C30,138 34,125 44,115 C48,129 44,144 38,155Z"/>
+    </g>
+    <!-- sap: gece siluet, gündüz yeşil -->
+    <path class="sap sap-gece" d="M34,152 C48,118 150,96 262,86 C310,82 344,62 372,38"/>
+    <path class="sap sap-isik" d="M34,150 C48,116 150,94 262,84 C310,80 344,60 372,36"/>
+    <path class="sap sap-gunduz" d="M34,152 C48,118 150,96 262,86 C310,82 344,62 372,38"/>
+    <!-- altın vazo: gece siluet, ışık vurunca ve gün ağarınca altın -->
+    <g class="vazo">
+      <path class="vazo-gece" d="M9,150 C7,170 13,187 24,191 H46 C57,187 63,170 61,150Z"/>
+      <path class="vazo-altin" d="M9,150 C7,170 13,187 24,191 H46 C57,187 63,170 61,150Z" fill="url(#altin)"/>
+      <path class="vazo-agiz" d="M9,150 H61"/>
+    </g>
+    <!-- sapa asılı nazar boncuğu -->
+    <g class="nazar" data-n="5">
+      <path class="ip" d="M206,92 V107"/>
+      <circle class="n0" cx="206" cy="108.4" r="1.9"/>
+      <circle class="n1" cx="206" cy="118" r="8.6"/><circle class="n2" cx="206" cy="118" r="5.5"/><circle class="n3" cx="206" cy="118" r="3.5"/><circle class="n4" cx="206" cy="118" r="1.7"/>
+    </g>
+    <!-- şafakta açan çiçekler -->
+    <g class="cicekler">
+      <g class="cicek" transform="translate(68 118)"><use href="#orkide" transform="rotate(-10) scale(1.5)"/></g>
+      <g class="cicek" transform="translate(150 94)"><use href="#orkide" transform="rotate(8) scale(1.3)"/></g>
+      <g class="cicek" transform="translate(262 78)"><use href="#orkide" transform="rotate(-6) scale(1.12)"/></g>
+      <g class="cicek" transform="translate(319 66)"><use href="#orkide" transform="rotate(12) scale(.86)"/></g>
+    </g>
+    <!-- tomurcuklar -->
+    <g class="tomurcuk-cizimleri">
+      <g class="tc ilk" data-n="0" transform="translate(72 126) rotate(-30)"><path class="govde" d="M0,3 C15,-4.5 13.5,-25.5 0,-33 C-13.5,-25.5 -15,-4.5 0,3Z"/><path class="kor" d="M0,-12 C6,-15 5.4,-24 0,-28 C-5.4,-24 -6,-15 0,-12Z"/></g>
+      <g class="tc" data-n="1" transform="translate(150 102) rotate(-12)"><path class="govde" d="M0,3 C14,-4.2 12.6,-23.8 0,-30.8 C-12.6,-23.8 -14,-4.2 0,3Z"/><path class="kor" d="M0,-11 C5.6,-14 5,-22.4 0,-26 C-5,-22.4 -5.6,-14 0,-11Z"/></g>
+      <g class="tc" data-n="2" transform="translate(262 86) rotate(6)"><path class="govde" d="M0,3 C13,-3.9 11.7,-22.1 0,-28.6 C-11.7,-22.1 -13,-3.9 0,3Z"/><path class="kor" d="M0,-10 C5.2,-13 4.7,-20.8 0,-24.2 C-4.7,-20.8 -5.2,-13 0,-10Z"/></g>
+      <g class="tc" data-n="3" transform="translate(318 74) rotate(26)"><path class="govde" d="M0,3 C11,-3.3 9.9,-18.7 0,-24.2 C-9.9,-18.7 -11,-3.3 0,3Z"/><path class="kor" d="M0,-8.6 C4.4,-11 4,-17.6 0,-20.4 C-4,-17.6 -4.4,-11 0,-8.6Z"/></g>
+      <g class="tc" data-n="4" transform="translate(371 40) rotate(40)"><path class="govde" d="M0,3 C9,-2.7 8.1,-15.3 0,-19.8 C-8.1,-15.3 -9,-2.7 0,3Z"/><path class="kor" d="M0,-7 C3.6,-9 3.2,-14.4 0,-16.6 C-3.2,-14.4 -3.6,-9 0,-7Z"/></g>
+    </g>
+  </svg>
+  <!-- Konumlar dal çiziminin yüzdeleridir (400 × 190) -->
+  <button class="tomurcuk" type="button" data-n="0" data-tur="orkide" style="--x:16.1%;--y:59.5%" aria-label="Orkide fişeği: basılı tut, bırakınca atılır"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="halka" cx="24" cy="24" r="21"/></svg></button>
+  <button class="tomurcuk" type="button" data-n="1" data-tur="kasimpati" style="--x:36.8%;--y:46.5%" aria-label="Kasımpatı fişeği: basılı tut, bırakınca atılır"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="halka" cx="24" cy="24" r="21"/></svg></button>
+  <button class="tomurcuk" type="button" data-n="5" data-tur="nazar" style="--x:51.5%;--y:62.1%" aria-label="Nazar boncuğu fişeği: basılı tut, bırakınca atılır"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="halka" cx="24" cy="24" r="21"/></svg></button>
+  <button class="tomurcuk" type="button" data-n="2" data-tur="sakayik" style="--x:65.8%;--y:38.5%" aria-label="Şakayık fişeği: basılı tut, bırakınca atılır"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="halka" cx="24" cy="24" r="21"/></svg></button>
+  <button class="tomurcuk" type="button" data-n="3" data-tur="sogut" style="--x:80.7%;--y:33.7%" aria-label="Söğüt fişeği: basılı tut, bırakınca atılır"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="halka" cx="24" cy="24" r="21"/></svg></button>
+  <button class="tomurcuk" type="button" data-n="4" data-tur="yagmur" style="--x:94.2%;--y:17.4%" aria-label="Altın yağmuru fişeği: basılı tut, bırakınca atılır"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="halka" cx="24" cy="24" r="21"/></svg></button>
+  <p class="ipucu dal-ipucu"><span>Tomurcuğa basılı tut,</span> <span>gökte açsın</span></p>
+</div>
+
+<main>
+
+  <!-- 1. Alacakaranlık -->
+  <section class="bolum acilis" id="acilis">
+    <h1>
+      <span class="hitap">Sevgilim,</span>
+      <span class="satir s1">sen gülünce</span>
+      <span class="satir s2">gökyüzü açıyor</span>
+    </h1>
+    <a class="ipucu kaydir" href="#gece">
+      <span>Aşağı kaydır</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </a>
+  </section>
+
+  <!-- 2. Gece çöker -->
+  <section class="bolum gece" id="gece">
+    <p class="soz-buyuk gir">Gökyüzü seni kutluyor.</p>
+  </section>
+
+  <!-- 3. Yakamoz: kıvılcımlar suya iner, su ışıldar; sonra ışıklar toplanıp zarfı örer -->
+  <section class="bolum parla" id="parla">
+    <div class="igne">
+      <p class="parla-soz"><span>Her zaman,</span> <span>her yerde parlıyorsun.</span></p>
+    </div>
+  </section>
+
+  <!-- 4. Mektup. Metni değiştirmek için yalnızca bu article'ın içini değiştir. -->
+  <section class="bolum mektup" id="mektup">
+    <div class="igne">
+      <div class="zarf-ic zp"></div>
+      <article class="kagit" id="kagit">
+        <div class="metin">
+          <p class="selam">Sevgilim,</p>
+          <p>Karta yazdıklarım yetmedi, o yüzden buraya da yazıyorum.</p>
+          <p>Yeni işin hayırlı olsun. Olacağından hiç şüphem yoktu. Bir şeyi kafana koyunca yapacağına inancım tam, bana bunu seni tanıdığım kısacık sürede gösterdin.</p>
+          <p>Seninle gurur duyuyorum. Bunu sana daha sık söylemem lazım.</p>
+          <p>Yorulduğunu biliyorum. Hayatını kolaylaştırmak, seni hep mutlu etmek istiyorum.</p>
+          <p>İyi ki varsın bitanem. Gülümsediğinde dudaklarının kenarlarından çıkan parıltılar gökyüzündeki havai fişekler gibi.</p>
+          <p class="imza">Fatih</p>
+        </div>
+      </article>
+      <div class="zarf-on zp" aria-hidden="true"><span>Sevgilime</span></div>
+      <div class="zarf-kapak zp" aria-hidden="true"><i class="dis"></i><i class="astar"></i></div>
+      <div class="muhur zp" aria-hidden="true">
+        <svg viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-8.5" rx="3.4" ry="7"/><ellipse cx="-8.4" cy="-1.6" rx="7.4" ry="5.6"/><ellipse cx="8.4" cy="-1.6" rx="7.4" ry="5.6"/><ellipse cx="-5.4" cy="7.6" rx="3.2" ry="6.4" transform="rotate(35 -5.4 7.6)"/><ellipse cx="5.4" cy="7.6" rx="3.2" ry="6.4" transform="rotate(-35 5.4 7.6)"/></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Sıra onda. Bölümün sonunda, kaydırdıkça gün ağarır. -->
+  <section class="bolum oyun" id="oyun">
+    <!-- yazı, oynarken yukarıda yapışık durur; fişekler altında açar -->
+    <div class="oyun-alan">
+      <div class="blok">
+        <h2 class="gir">Şimdi sıra sende</h2>
+        <p class="gir">Kıyıdaki tomurcuklardan birine basılı tut, bırakınca gökte açsın. Ne kadar uzun tutarsan o kadar büyük açar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Şafak -->
+  <section class="bolum safak" id="safak">
+    <div class="blok">
+      <h2 class="gir">İş yerinde günlerin hep güzel geçsin</h2>
+      <p class="gir gurur">“En güzel günlerimiz: henüz yaşamadıklarımız.”</p>
+      <p class="gir sair">Nâzım Hikmet</p>
+      <p class="gir imza">Fatih</p>
+      <p class="gir not">Yine uğra; bu dalda yeni tomurcuklar açacak.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="giris.js" defer></script>
+<script src="sahne.js" defer></script>
+</body>
+</html>
